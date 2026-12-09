@@ -28,8 +28,18 @@
     events = [],
     active = new Set(),
     nextId = 0;
+  const alarmItems = new Map(); // 경보 id → 화면의 li 요소
   const formatTime = date => date.toLocaleTimeString('ko-KR', {
     hour12: false
+  });
+  // 도착이 자정을 넘길 수 있으므로 ETA에는 날짜도 함께 표시한다.
+  const formatDateTime = date => date.toLocaleString('ko-KR', {
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
   });
 
   function metric(key, value, unit, digits = 1) {
@@ -63,31 +73,46 @@
       }
     }
     events = events.slice(0, 100);
-    $('alarm-count').textContent = active.size ? `진행 중 ${active.size}건` : '현재 정상';
-    $('alarm-empty').hidden = events.length > 0;
-    $('alarms').replaceChildren(...events.map(event => {
-      const li = document.createElement('li');
-      li.classList.toggle('ack', event.ack);
-      const title = document.createElement('strong');
-      title.textContent = event.name;
-      const button = document.createElement('button');
-      button.textContent = event.ack ? '확인 완료' : '확인';
-      button.disabled = event.ack;
-      button.setAttribute('aria-label', `${event.name} ${formatTime(event.time)} 경보 확인`);
-      button.onclick = () => {
-        event.ack = true;
-        renderAlarms();
-      };
-      const detail = document.createElement('span');
-      detail.className = 'alarm-detail';
-      detail.textContent = `${formatTime(event.time)} · 발생값 ${event.value.toFixed(1)} ${event.unit} · ${event.resolved?'정상 복귀':`현재 ${d[event.key].toFixed(1)} ${event.unit}`}`;
-      li.append(button, title, detail);
-      return li;
-    }));
   }
 
-  function renderAlarms() {
-    evaluateAlarms(data);
+  function createAlarmItem(event) {
+    const li = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = event.name;
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', `${event.name} ${formatTime(event.time)} 경보 확인`);
+    button.onclick = () => {
+      event.ack = true;
+      renderAlarms(data);
+    };
+    const detail = document.createElement('span');
+    detail.className = 'alarm-detail';
+    li.append(button, title, detail);
+    return { li, button, detail };
+  }
+
+  // 목록을 매초 새로 만들면 확인 버튼의 키보드 포커스가 사라진다.
+  // 그래서 이미 있는 항목은 글자만 고치고, 새 경보만 추가한다.
+  function renderAlarms(d) {
+    const list = $('alarms');
+    $('alarm-count').textContent = active.size ? `진행 중 ${active.size}건` : '현재 정상';
+    $('alarm-empty').hidden = events.length > 0;
+    for (const [id, item] of alarmItems) {
+      if (!events.some(e => e.id === id)) {
+        item.li.remove();
+        alarmItems.delete(id);
+      }
+    }
+    events.forEach((event, index) => {
+      if (!alarmItems.has(event.id)) alarmItems.set(event.id, createAlarmItem(event));
+      const { li, button, detail } = alarmItems.get(event.id);
+      li.classList.toggle('ack', event.ack);
+      button.textContent = event.ack ? '확인 완료' : '확인';
+      // disabled로 바꾸면 포커스가 빠지므로 aria-disabled로 '확인 완료' 상태를 알린다.
+      button.setAttribute('aria-disabled', String(event.ack));
+      detail.textContent = `${formatTime(event.time)} · 발생값 ${event.value.toFixed(1)} ${event.unit} · ${event.resolved?'정상 복귀':`현재 ${d[event.key].toFixed(1)} ${event.unit}`}`;
+      if (list.children[index] !== li) list.insertBefore(li, list.children[index] || null);
+    });
   }
 
   function canvasContext(id) {
@@ -273,9 +298,10 @@
     $('fuelbar').value = d.fuel;
     $('fuelbar').textContent = d.fuel.toFixed(1) + '%';
     $('distance').textContent = `${d.nextName} · ${d.nextDistance.toFixed(2)} 해리`;
-    $('eta').textContent = d.arrived ? '도착 완료' : d.speed > 0 ? formatTime(new Date(Date.now() + d.remaining / d.speed * 3600000)) : '계산 대기';
+    $('eta').textContent = d.arrived ? '도착 완료' : d.speed > 0 ? formatDateTime(new Date(Date.now() + d.remaining / d.speed * 3600000)) : '계산 대기';
     $('status').textContent = paused ? '일시 정지' : d.arrived ? '광양항 도착' : '1초 간격 갱신';
     evaluateAlarms(d);
+    renderAlarms(d);
     drawMap(d);
     drawTrends(d);
   }

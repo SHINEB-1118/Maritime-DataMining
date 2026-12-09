@@ -6,15 +6,25 @@
 
 | 항목 | 결과 |
 |---|---|
-| HTML·CSS·JavaScript 구현 | 완료, Codex 작성 |
-| 로직 검증 | 8개 항목 통과. [검증 범위와 결과](VERIFICATION.md) |
+| HTML·CSS·JavaScript 구현 | Codex 초안 작성 후 Claude Code가 경보 DOM·ETA·HTML 개선 |
+| 로직 검증 | 9개 항목 통과. [검증 범위와 결과](VERIFICATION.md) |
 | VS Code 소스 화면 캡처 | 아래 원본 이미지 참고 |
-| Claude Code 실행 | 검토 요청 시 OAuth 만료 오류, 재로그인 필요 |
+| Claude Code 실행 | 재로그인 후 실제 코드 수정 및 재검토 완료 |
 | 학생 본인의 반복 연습 | 아직 기록되지 않음. [반복 연습 방법](PRACTICE.md) |
 | 브라우저 화면·콘솔 검증 | 로컬 파일 접근 정책으로 미완료 |
 | GitHub 업로드 | SHINEB-1118 계정의 GitHub 웹 업로드로 게시 |
 
-이 저장소의 구현과 자동 검증 결과는 AI 보조 작업 기록입니다. Claude Code 성공 이력이나 학생 본인이 반복해서 익혔다는 증명으로 작성한 자료가 아닙니다.
+이 저장소의 구현·Claude Code 호출·자동 검증은 사용자의 요청에 따라 AI가 보조한 작업 기록입니다. 학생 본인이 직접 반복해서 익혔다는 기록은 별도로 작성해야 합니다.
+
+## 실제 Claude Code 실습
+
+재로그인 후 Claude Code CLI가 실제 파일을 읽고 수정했습니다. 경보 버튼을 매초 재생성하던 방식을 DOM 재사용으로 바꾸고, ETA에 날짜를 추가했으며 HTML을 읽기 쉽게 정리했습니다. 이어 수심 경계값과 경보 재발·60초 이력 흐름을 다시 검토했습니다.
+
+- [실습 요청](CLAUDE_PROMPTS.md)
+- [1회차 수정 및 실행 기록](CLAUDE_REVIEW.md)
+- [2회차 Claude Code 실제 검토 응답](CLAUDE_REPEAT.md)
+
+![VS Code에서 확인한 실제 Claude Code 실습 응답](screenshots/04-vscode-claude-practice.png)
 
 ## 실행
 
@@ -38,7 +48,7 @@
 
 ## VS Code 화면 증적
 
-실제 열린 VS Code 창에서 캡처한 이미지입니다. 코드 생성 대화나 학생의 연습 장면을 합성하지 않았습니다.
+실제 열린 VS Code 창에서 캡처한 이미지입니다. 아래 1~3번은 초기 구현·검증 당시 화면이며, 위 4번은 Claude Code 실습 후 응답 화면입니다.
 
 ### 1. 항로와 가상 데이터 구조
 

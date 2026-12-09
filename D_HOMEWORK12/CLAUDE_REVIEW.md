@@ -1,9 +1,20 @@
-# Claude Code 검토 시도 기록
+# Claude Code 1회차 실습 기록
 
-설치된 Claude Code 2.1.287에 4개 구현 파일의 읽기 전용 검토를 요청했습니다. 응답은 다음과 같습니다.
+재로그인 후 `claude auth status`에서 `loggedIn: true`를 확인했고, 간단한 요청에 Claude Code가 `연결 정상`이라고 응답했습니다.
 
-```text
-Failed to authenticate: OAuth session expired and could not be refreshed
-```
+실습 요청을 Claude Code CLI에 전달하여 `Read`와 `Edit` 도구로 현재 폴더 파일을 검토·수정하도록 했습니다.
 
-검토 응답이 생성되지 않았으며 Claude Code에 의한 구현·반복 실습 완료를 의미하지 않습니다. 재로그인 후 실제 대화와 실행 결과를 추가해야 합니다.
+## 실제 반영된 수정
+
+- `app.js`의 `alarmItems` 맵에 경보별 DOM을 보관하고 기존 항목을 재사용하도록 변경했습니다.
+- 확인 버튼에 `aria-disabled`를 사용해 확인 상태를 알리고, 확인 시 포커스를 잃지 않도록 했습니다.
+- ETA를 월·일과 함께 표시하는 `formatDateTime`을 추가했습니다.
+- `index.html`을 줄별로 읽을 수 있도록 정리했습니다.
+
+1회차는 파일 수정이 반영된 뒤 최종 응답 수집을 중단하고, MCP 설정을 제외한 별도 읽기 전용 호출로 수정 내용을 재검토했습니다. Claude의 실제 재검토 응답은 `CLAUDE_REPEAT.md`에 보관했습니다.
+
+## 실행 확인
+
+Codex가 Node.js VM 검사로 수정 후 9개 항목을 확인했습니다. 경보 항목·버튼 객체 유지 및 ETA 날짜 표시 검사도 통과했습니다. 실제 브라우저 키보드 포커스·화면 낭독·화면 크기별 렌더링은 추가 확인이 필요합니다.
+
+이 기록은 AI가 사용자의 요청을 받아 실행한 실습입니다. 학생 본인이 직접 입력하거나 이해했다는 기록으로 작성하지 않았습니다.
