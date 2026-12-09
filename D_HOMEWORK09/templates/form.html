@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ "연락처 수정" if mode == "edit" else "연락처 추가" }}{% endblock %}
+{% block content %}
+{% if mode == "edit" %}
+  {% set heading = "연락처 수정" %}
+  {% set action = url_for("edit", contact_id=contact.id) %}
+{% else %}
+  {% set heading = "연락처 추가" %}
+  {% set action = url_for("add") %}
+{% endif %}
+<h1>{{ heading }}</h1>
+
+{% if errors %}
+  <p class="form-error-summary" role="alert">입력값을 확인해 주세요. 아래 빨간 안내를 고친 뒤 다시 저장하세요.</p>
+{% endif %}
+
+<form class="contact-form" method="post" action="{{ action }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="field">
+    <label for="name">이름 <span class="required">(필수)</span></label>
+    <input type="text" id="name" name="name" value="{{ values.name or '' }}" maxlength="30" required
+           {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+    {% if errors.name %}<p class="field-error" id="name-error">{{ errors.name }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="phone">전화번호 <span class="required">(필수)</span></label>
+    <input type="tel" id="phone" name="phone" value="{{ values.phone or '' }}" placeholder="예: 010-1234-5678" required
+           {% if errors.phone %}aria-invalid="true" aria-describedby="phone-error"{% endif %}>
+    {% if errors.phone %}<p class="field-error" id="phone-error">{{ errors.phone }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="email">이메일 <span class="optional">(선택)</span></label>
+    <input type="email" id="email" name="email" value="{{ values.email or '' }}" placeholder="예: hong@example.com"
+           {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+    {% if errors.email %}<p class="field-error" id="email-error">{{ errors.email }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="address">주소 <span class="optional">(선택)</span></label>
+    <input type="text" id="address" name="address" value="{{ values.address or '' }}">
+  </div>
+
+  <div class="field">
+    <label for="memo">메모 <span class="optional">(선택)</span></label>
+    <textarea id="memo" name="memo" rows="4">{{ values.memo or '' }}</textarea>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn">저장</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">취소</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}연락처 삭제 확인{% endblock %}
+{% block content %}
+<h1>연락처 삭제 확인</h1>
+
+<div class="confirm-box">
+  <p>다음 연락처를 삭제할까요? 삭제하면 되돌릴 수 없습니다.</p>
+  <dl>
+    <dt>이름</dt><dd>{{ contact.name }}</dd>
+    <dt>전화번호</dt><dd>{{ contact.phone }}</dd>
+    <dt>이메일</dt><dd>{{ contact.email or '-' }}</dd>
+    <dt>주소</dt><dd>{{ contact.address or '-' }}</dd>
+  </dl>
+
+  <form method="post" action="{{ url_for('delete', contact_id=contact.id) }}" class="form-actions">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-danger"
+            aria-label="{{ contact.name }}({{ contact.phone }}) 연락처 삭제 확정">삭제</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">취소</a>
+  </form>
+</div>
+{% endblock %}

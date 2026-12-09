@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}연락처 목록{% endblock %}
+{% block content %}
+<h1>연락처 목록</h1>
+
+<form class="search" method="get" action="{{ url_for('index') }}" role="search">
+  <label for="q">이름 또는 전화번호 검색</label>
+  <div class="search-row">
+    <input type="search" id="q" name="q" value="{{ q }}" placeholder="예: 홍길동, 010-1234">
+    <button type="submit" class="btn">검색</button>
+    {% if q %}<a class="btn btn-secondary" href="{{ url_for('index') }}">검색 해제</a>{% endif %}
+  </div>
+</form>
+
+<p class="summary">
+  전체 연락처 {{ total }}명{% if q %} · '{{ q }}' 검색 결과 {{ contacts|length }}명{% endif %}
+</p>
+
+{% if total == 0 %}
+  <div class="empty">
+    <p>아직 등록된 연락처가 없습니다.</p>
+    <a class="btn" href="{{ url_for('add') }}">첫 연락처 추가하기</a>
+  </div>
+{% elif not contacts %}
+  <div class="empty">
+    <p>검색 결과가 없습니다. 다른 이름이나 전화번호로 찾아보세요.</p>
+  </div>
+{% else %}
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">연락처 목록 (이름 가나다순)</caption>
+      <thead>
+        <tr>
+          <th scope="col">이름</th>
+          <th scope="col">전화번호</th>
+          <th scope="col">이메일</th>
+          <th scope="col">주소</th>
+          <th scope="col">메모</th>
+          <th scope="col">등록일</th>
+          <th scope="col">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in contacts %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.address }}</td>
+          <td class="memo">{{ c.memo }}</td>
+          <td>{{ c.created_at }}</td>
+          <td class="actions">
+            <a class="btn btn-small" href="{{ url_for('edit', contact_id=c.id) }}"
+               aria-label="{{ c.name }}({{ c.phone }}) 연락처 수정">수정</a>
+            <a class="btn btn-small btn-danger" href="{{ url_for('delete_confirm', contact_id=c.id) }}"
+               aria-label="{{ c.name }}({{ c.phone }}) 연락처 삭제">삭제</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}
