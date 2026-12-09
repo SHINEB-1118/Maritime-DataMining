@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>해사호 항해선박 대시보드</title><link rel="stylesheet" href="style.css"><script defer src="sim.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div><h1>해사호 <span>항해선박 대시보드</span></h1><p>부산항 → 광양항 · 교육용 가상 항해</p></div><div class="clock"><time id="clock"></time><span id="status">1초 간격 갱신</span></div></header>
+<main>
+<section class="panel map"><h2>02 지도 · 항적 <small>개략 좌표도 · 실제 해도 아님</small></h2><canvas id="map" aria-label="부산항에서 광양항까지의 계획 항로와 선박 항적"></canvas><div class="map-footer"><span>다음 경유점 <strong id="distance"></strong></span><span>광양항 도착 예정 <strong id="eta"></strong></span></div><p class="legend">점선 계획 항로 · 실선 지나온 항적 · 삼각형 해사호</p></section>
+<section class="panel nav"><h2>01 항해 정보</h2><div class="coordinates"><span>위도 <b id="latitude"></b></span><span>경도 <b id="longitude"></b></span></div><div class="metrics"><div><label>대지속력 SOG</label><strong id="speed"></strong></div><div><label>대지침로 COG</label><strong id="course"></strong></div><div><label>선수 방위</label><strong id="heading"></strong></div></div></section>
+<section class="panel weather"><h2>03 기상 · 해상</h2><div class="metrics weather-grid"><div><label>풍향 <span id="wind-arrow">↑</span></label><strong id="windDirection"></strong></div><div><label>풍속</label><strong id="windSpeed"></strong></div><div><label>파고</label><strong id="wave"></strong></div><div><label>수심</label><strong id="depth"></strong></div><div><label>수온</label><strong id="waterTemp"></strong></div><div><label>기압</label><strong id="pressure"></strong></div></div></section>
+<section class="panel engine"><h2>04 기관 · 연료</h2><div class="metrics"><div><label>엔진 회전수</label><strong id="rpm"></strong></div><div><label>연료 소모량</label><strong id="consumption"></strong></div><div><label>냉각수 온도</label><strong id="coolant"></strong></div></div><div class="fuel"><label>연료 잔량 <strong id="fuel"></strong></label><progress id="fuelbar" max="100" value="78">78%</progress></div></section>
+<section class="panel alarms"><h2>05 경보 <small id="alarm-count">현재 정상</small></h2><p id="alarm-empty">발생한 경보가 없습니다.</p><ol id="alarms" aria-live="polite"></ol></section>
+<section class="panel trends"><h2>06 최근 60초 추이</h2><canvas id="trends" aria-label="속력과 연료 소모량의 최근 60초 그래프"></canvas></section>
+</main>
+<footer><span>가상 데이터 · 실제 항해 판단에 사용하지 마세요</span><div><button id="pause">일시 정지</button><button id="reset">처음부터</button></div></footer>
+</body></html>
