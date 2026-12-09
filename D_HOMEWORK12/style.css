@@ -243,6 +243,10 @@ progress {
   font-size: 11px
 }
 
+#alarms button[aria-disabled="true"] {
+  cursor: default
+}
+
 .alarm-detail {
   display: block;
   font-size: 10px;
@@ -306,6 +310,9 @@ button:focus-visible {
 }
 
 @media(min-width:1600px) {
+  main {
+    height: calc(100dvh - 178px);
+  }
   body {
     padding: 26px 36px
   }
@@ -354,6 +361,7 @@ button:focus-visible {
 
   header {
     height: auto;
+    flex-direction: column;
     gap: 15px;
     align-items: flex-start;
     margin-bottom: 20px
@@ -370,7 +378,8 @@ button:focus-visible {
   }
 
   .clock {
-    font-size: 11px
+    font-size: 11px;
+    text-align: left;
   }
 
   header p {
